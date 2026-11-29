@@ -427,7 +427,7 @@ function heroCard(n,us){const u0=us[0],lk=((X.cdlink||{})[n]),lv=((X.hlv||{})[lk
   <button type="button" class="gart ${full?"full":"small"}" data-gdetail aria-label="Xem chi tiết ${esc(n)}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="gph">${esc(short(n))}</span>`}</button>
   <span class="grar">${rarityBadge(r)}</span><span class="gstats">${us.length>1?`<span class="gcnt">×${us.length}</span>`:""}${lv?`<span class="glv">${esc(lv)}</span>`:""}</span>
   <div class="gfoot">${status?`<span class="gbadge ${status[0]}">${status[1]}</span>`:""}<div class="gname">${esc(n)}</div>${lk?`<div class="glink">🔗 ${esc(lk)}</div>`:""}${rank?`<div class="gcard-stars">${rank}</div>`:""}</div>
-  <span class="gphe" role="img" aria-label="Phe ${esc(u0.phe)}">${ui(PHEKEY[u0.phe],`<span class="gphe-text">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span>`,"gphe-icon")}</span><button type="button" class="gmanage" data-gmanage title="Quản lý bản tướng" aria-label="Quản lý bản ${esc(n)}">⋯</button></div>`}
+  <span class="gphe" role="img" aria-label="Phe ${esc(u0.phe)}">${ui(PHEKEY[u0.phe],`<span class="gphe-text">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span>`,"gphe-icon")}</span></div>`}
 function _kr0(){
  document.getElementById("orb").value=ORB;document.getElementById("kLv").value=LV||"";const vm=document.getElementById("vsMy");if(vm)vm.value=LV||"";
  const groups={};K.forEach(u=>{(groups[u.name]=groups[u.name]||[]).push(u)});
@@ -512,25 +512,11 @@ function kDelMany(){const groups={};K.forEach(u=>{(groups[u.name]=groups[u.name]
  document.getElementById("dmQ").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#dlg-body .dmgrp").forEach(g=>g.hidden=!!q&&!g.dataset.dmn.toLowerCase().includes(q))})}
 document.getElementById("kDelMany").onclick=kDelMany;
 document.addEventListener("click",e=>{const v=e.target.closest("[data-kv]");if(v){try{localStorage.setItem("kview",v.dataset.kv)}catch(x){}krender();return}
- const action=e.target.closest("[data-gdetail],[data-gmanage]");if(!action)return;
- const n=action.closest("[data-gc]").dataset.gc;
- if(action.hasAttribute("data-gdetail")){
-  if(byName[n]){openHero(n);return}
-  const u=K.find(x=>x.name===n),info=EDB[n];
-  modal(n,`<p class="meta">${esc(u.phe)} · ${esc(u.r||"SSR+")}</p><p>${esc(info?.desc||"Chưa có dữ liệu kỹ năng.")}</p>`,()=>{},"Đóng");
-  return;
- }
- const us=K.filter(u=>u.name===n).sort((a,b)=>b.star-a.star),u0=us[0];
- modal(n,`<div class="meta">${esc(u0.phe)} · ${esc(u0.r||"SSR+")} · ${us.length} bản${CORE.has(n)?" · Đội chính":""}</div>
-  <div class="units" style="margin-top:10px">${us.map(u=>`<span class="unit"><input type="checkbox" class="dsel" value="${u.id}" aria-label="Chọn bản ${stars(u.star)}"><button class="setst" data-set="${u.id}">${stars(u.star)} ✎</button>${u.star>15&&(!u.r||u.r==="SSR+")?`<button class="up" data-tkhero="${u.id}">Tuyệt kỹ</button>`:`<button class="up" data-up="${u.id}">▲ Nâng</button>`}<button data-del="${u.id}">✕</button></span>`).join("")}</div>
-  <div class="acts" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost" data-qadd="${esc(n)}">+1 bản</button>${us.length>1?`<button class="btn ghost" id="hdSelDup">Chọn bản trùng</button><button class="btn" id="hdDel" disabled>Xóa đã chọn</button>`:""}${byName[n]?`<button class="btn ghost" data-hinfo="${esc(n)}">Xem kỹ năng</button>`:""}</div>`,()=>{},"Đóng");
- document.querySelectorAll("#dlg-body [data-set],#dlg-body [data-up],#dlg-body [data-tkhero],#dlg-body [data-del],#dlg-body [data-qadd]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();ev.preventDefault();dlg.close();setTimeout(()=>KACT({target:b}),0)}));
- const hi=document.querySelector("#dlg-body [data-hinfo]");if(hi)hi.onclick=()=>{dlg.close();openHero(n)};
- const hd=document.getElementById("hdDel");if(hd){const boxes=[...document.querySelectorAll("#dlg-body input.dsel")];
-  const upd=()=>{const c=boxes.filter(b=>b.checked).length;boxes.forEach(b=>b.closest(".unit").classList.toggle("sel",b.checked));hd.disabled=!c;hd.textContent=c?`Xóa ${c} bản đã chọn`:"Xóa đã chọn"};
-  boxes.forEach(b=>b.addEventListener("change",upd));
-  document.getElementById("hdSelDup").onclick=()=>{boxes.forEach((b,i)=>b.checked=i>0);upd()};
-  hd.onclick=()=>{const ids=boxes.filter(b=>b.checked).map(b=>+b.value);if(!ids.length)return;kDelIds(ids);dlg.close()}}});
+ const detail=e.target.closest("[data-gdetail]");if(!detail)return;
+ const n=detail.closest("[data-gc]").dataset.gc;
+ if(byName[n]){openHero(n);return}
+ const u=K.find(x=>x.name===n),info=EDB[n];
+ modal(n,`<p class="meta">${esc(u.phe)} · ${esc(u.r||"SSR+")}</p><p>${esc(info?.desc||"Chưa có dữ liệu kỹ năng.")}</p>`,()=>{},"Đóng");});
 /* ===== 8 TÍNH NĂNG BỔ SUNG ===== */
 var X=X||{battles:[],orbDay:0,books:[],alloc:{}};
 const PRIO=new Set([...DATA.teams[0].front,...DATA.teams[0].back]);
