@@ -524,12 +524,13 @@ h3 { cursor: pointer; }
 .gstats{position:absolute;z-index:4;top:5px;right:6px;display:flex;align-items:center;gap:3px}
 .glv{font:800 11px/1 var(--body);color:#dff8ff;text-shadow:0 0 2px #000,0 0 3px #000,0 1px 2px #000}
 .gcnt{font:700 10px var(--body);color:#fff;background:rgba(0,0,0,.6);padding:0 4px;border-radius:8px}
-.gfoot{position:absolute;z-index:4;left:5px;right:5px;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.gcard-stars{display:flex;align-items:center;justify-content:center;min-height:18px}
+.gfoot{position:absolute;z-index:4;left:5px;right:5px;bottom:44px;display:grid;grid-template:13px 28px 12px 18px / minmax(0,1fr);justify-items:center;align-items:start;gap:2px}
+.gfoot .gbadge{grid-row:1;align-self:center;line-height:11px}
+.gcard-stars{grid-row:4;display:flex;align-items:center;justify-content:center;min-height:18px}
 .gcard-stars .gstars{gap:0}
 .gcard-stars .gstars>*+*{margin-inline-start:-7px}
-.gname{font:800 12px/1.15 var(--display);color:#fff8ea;text-align:center;text-shadow:0 1px 2px #08060a,0 0 4px #08060a,0 0 5px #08060a}
-.glink{max-width:100%;color:#eaddff;font:600 10px/1.2 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #180f1a}
+.gname{grid-row:2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:800 12px/14px var(--display);color:#fff8ea;text-align:center;text-shadow:0 1px 2px #08060a,0 0 4px #08060a,0 0 5px #08060a}
+.glink{grid-row:3;max-width:100%;color:#eaddff;font:600 10px/1.2 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #180f1a}
 .gcard :is(.grar,.gstats,.gfoot,.gphe){pointer-events:none}
 /* Màu sao theo mốc game, có viền tối để đọc được trên cả tranh sáng và tối. */
 .gstars{display:inline-flex;align-items:center;justify-content:center;gap:1px;font:700 16px/1 system-ui,sans-serif;vertical-align:middle}
