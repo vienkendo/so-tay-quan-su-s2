@@ -1103,12 +1103,15 @@ function heroView(n){const h=byName[n]||{name:n},st=heroStarNow(n),hs=((typeof X
  return `<div class="hv${HFULL[n]?" hv-full":""}">${HFULL[n]?`<div class="hv-art">${portrait}</div>${heading}`:`<div class="hv-art">${heading}${portrait}${bond}</div>`} <div class="hv-pan"><div class="hv-summary"><div class="hv-lc" aria-label="Chiến lực">${ui("frame-chien", "", "")}<span>${hs.lc?esc(fmtLC(hs.lc).replace(" vạn ","vạn")):"—"}</span></div>
   <div class="hv-row"><div class="hv-st"><div><span>${ui("st-cap","","st")}Cấp</span><span>${lv||"—"}/${hs.lvmax||"—"}</span></div><div><span>${ui("st-hp","","st")}HP</span><span>${v(hs.hp)}</span></div><div><span>${ui("st-cong","","st")}Công</span><span>${v(hs.atk)}</span></div><div><span>${ui("st-thu","","st")}Thủ</span><span>${v(hs.def)}</span></div></div>
    <div class="hv-sb"><button data-hvs="dt" aria-pressed="false">${ui("sk-danh-thuong","<i>⚔</i>","sk")}Đánh Thường</button><button data-hvs="tc" aria-pressed="false">${ui("sk-tuyet-chieu","<i>✦</i>","sk")}Tuyệt Chiêu</button><button data-hvs="tn" aria-pressed="false">${ui("sk-tiem-nang","<i>☯</i>","sk")}Tiềm Năng</button></div></div>
-  <div class="hv-bot"><button data-hvb="cp">${ui("btn-cong-phap","","bt")}Công Pháp</button><button data-hvb="tk">${ui("btn-tuyet-ky","","bt")}Tuyệt Kỹ</button><button data-hvb="tt">${ui("btn-thuoc-tinh","","bt")}Thuộc Tính</button></div></div><div class="hv-sk" id="hvSk" hidden></div></div></div>`}
+  <div class="hv-bot"><button data-hvb="cp">${ui("btn-cong-phap","","bt")}Công Pháp</button><button data-hvb="tk">${ui("btn-tuyet-ky","","bt")}Tuyệt Kỹ</button><button data-hvb="tt">${ui("btn-thuoc-tinh","","bt")}Thuộc Tính</button>${h.awakening?'<button data-hvb="ntien" aria-pressed="false">Ngự Tiến</button>':""}${h.pvp_guide?'<button data-hvb="pvp" aria-pressed="false">Đội hình PvP</button>':""}</div></div><div class="hv-sk" id="hvSk" hidden></div></div></div>`}
 function heroViewBind(n){const h=byName[n]||{},sk=document.getElementById("hvSk");if(!sk)return;const st=heroStarNow(n);
  const base=h.base||"",parts=base.split(/;\s*(?=TC\b)/),dt=/^ĐT\b/.test(parts[0])?parts[0].replace(/^ĐT\s*/,""):base,tc=parts[1]?parts[1].replace(/^TC\s*/,""):/Không thi triển kỹ năng/i.test(base)?"Không thi triển kỹ năng – sức mạnh nằm ở đánh thường và Nộ":"Chưa tách được, xem Đánh thường";
  const show=(k,html)=>{document.querySelectorAll("#dlg-body [data-hvs],#dlg-body [data-hvb]").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.hvs||b.dataset.hvb)===k));sk.hidden=false;sk.innerHTML=html};
  const SK={dt:()=>`<b>Đánh thường</b><br>${esc(dt)}`,tc:()=>`<b>Tuyệt chiêu</b><br>${esc(tc)}`,
-  tn:()=>`<b>Tiềm năng</b> (xanh = đã mở, đang ${st>15?"15★+NT"+(st-15):st+"★"})<ol>${[["9★",h.s9,9],["11★",h.s11,11],["13★",h.s13,13],["Nhập Thánh",h.nt,16]].map(([l,t,m])=>`<li class="${st>=m?"ok":""}">${l}: ${esc(t||"Chưa có dữ liệu")}</li>`).join("")}</ol>`,
+  tn:()=>{const rows=[...(h.potential_extra||[]),[9,"9★",h.s9],[11,"11★",h.s11],[13,"13★",h.s13],[16,"Nhập Thánh",h.nt]].sort((a,b)=>a[0]-b[0]);
+    return `<b>Tiềm năng</b> ${st?`(xanh = đã mở theo sao, đang ${stars(st)})`:"(xem trước)"}<ol>${rows.map(([m,l,t])=>`<li class="${m>0&&st>=m?"ok":""}">${l}: ${esc(t||"Chưa có dữ liệu")}</li>`).join("")}</ol>`},
+  ntien:()=>`<b>Ngự Tiến</b> · các mốc Thức Tỉnh riêng của Cổ Đế<ol>${Array.from({length:15},(_,i)=>`<li>${esc(h.awakening[i+1]||"Công, Thủ và HP +10%")}</li>`).join("")}</ol>`,
+  pvp:()=>`<b>Đội hình PvP</b><ul>${h.pvp_guide.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`,
   cp:()=>{const al=(typeof suggestBooks==="function"?suggestBooks():{})[n]||[],byId=Object.fromEntries((X.books||[]).map(b=>[b.id,b]));return `<b>Công pháp</b> – ${SLOTN(st)} ô (gợi ý phân sách)<ol>${al.length?al.map(id=>{const b=byId[id];return `<li>${b?esc(b.name)+" "+b.q+" "+b.star+"★ – "+esc((BOOKFX[b.name]||[""])[0]):"— trống —"}</li>`}).join(""):"<li>Tướng này chưa nằm trong danh sách chia sách (không thuộc nhóm giữ).</li>"}</ol>`},
   tk:()=>{const t=(X.tk||{})[n]||{};return st>15?`<b>Tuyệt kỹ</b><ol>${TKROW.map(([r,l])=>`<li>${l}: ${t[r]?esc(t[r]):(typeof r==="number"&&st-15>=r?"chưa chọn":"chưa mở")}</li>`).join("")}</ol><p class="meta">Chọn trong Kho → Tuyệt kỹ của tướng.</p>${K.some(u=>u.name===n&&u.star>15&&(!u.r||u.r==="SSR+"))?'<button class="btn ghost" type="button" id="hvOpenTk">Chỉnh Tuyệt kỹ</button>':""}`:`<b>Tuyệt kỹ</b><br>Mở từ Nhập Thánh 2 lửa (đang ${st}★).`},
   tt:()=>{const hs=(X.hs||{})[n]||{};return `<b>Thuộc tính</b> – nhập theo màn hình tướng trong game (lực chiến dạng "601vạn8348")<div class="hv-ed" style="margin-top:6px">${[["lc","Chiến lực",hs.lc?fmtLC(hs.lc).replace(" vạn ","vạn"):""],["lvmax","Cấp tối đa",hs.lvmax||""],["hp","HP",hs.hp?fmtLC(hs.hp).replace(" vạn ","vạn"):""],["atk","Công",hs.atk?fmtLC(hs.atk).replace(" vạn ","vạn"):""],["def","Thủ",hs.def||""]].map(([k,l,val])=>`<label>${l}<input data-hse="${k}" value="${esc(String(val))}"></label>`).join("")}</div><div class="acts" style="justify-content:flex-start;margin-top:6px"><button class="btn" id="hvSave" type="button">Lưu thuộc tính</button></div>`}};
@@ -1119,17 +1122,18 @@ function openHero(n){
   const h=byName[n]; if(!h) return;
   document.getElementById("dlg-token").innerHTML=token(h);
   document.getElementById("dlg-title").textContent=h.name;
-  document.getElementById("dlg-meta").textContent=`${h.phe} · ${h.nhom} · ${h.sao}★ hiện tại · ${h.keep}`;
+  const st=heroStarNow(n);
+  document.getElementById("dlg-meta").textContent=`${h.phe} · ${h.nhom} · ${st?stars(st)+" hiện tại":"Chưa có trong kho"} · ${h.keep}`;
   const teams=DATA.teams.filter(t=>[...t.front,...t.back].includes(n)).map(t=>t.name);
-  const step=(lv,txt,need)=>{const cut=/Chưa có|bị cắt/.test(txt||""); return `<li><span class="lv ${h.sao>=need?"reached":""}">${lv}</span><span class="${cut?"cut":""}">${esc(txt)}</span></li>`};
+  const step=(lv,txt,need)=>{const cut=/Chưa có|bị cắt/.test(txt||""); return `<li><span class="lv ${st>=need?"reached":""}">${lv}</span><span class="${cut?"cut":""}">${esc(txt)}</span></li>`};
   document.getElementById("dlg-body").innerHTML=heroView(n)+`<details><summary class="rowlab" style="cursor:pointer">Phân tích chi tiết</summary>
     <dl class="kv">
       <dt>Vai trò</dt><dd>${esc(h.role)}</dd>
       <dt>Kỹ năng</dt><dd>${esc(h.base)}</dd>
-      <dt>Tình Nghĩa</dt><dd>${esc(h.tn)}</dd>
+      <dt>Tình Nghĩa</dt><dd>${esc(h.bond_note||h.tn)}</dd>
       <dt>Điểm</dt><dd>PVP ${h.pvp??"–"} · Boss ${h.boss??"–"} · PVE ${h.pve??"–"}</dd>
       ${h.stat?`<dt>Server mới</dt><dd>${esc(h.stat)}</dd>`:""}
-      <dt>Công pháp</dt><dd>${slotText(h.sao)}</dd>
+      <dt>Công pháp</dt><dd>${slotText(st)}</dd>
       <dt>Có trong đội</dt><dd>${teams.length?esc(teams.join(", ")):"Dự bị"}</dd>
       ${h.gear?`<dt>Trang bị</dt><dd>${esc(h.gear)}</dd>`:""}
       ${h.books?`<dt>Kỳ sách</dt><dd>${esc(h.books)}</dd>`:""}
@@ -2074,6 +2078,7 @@ const SYN={
  "Viêm Đế":[["carry",0],["amp",11]],
  "Xi Vưu":[["carry",0]],
  "Phục Hy":[["heal",0],["aoe",0],["amp",11],["rage",16]],
+ "Hi Hòa":[["carry",0],["aoe",0],["ctrl",0]],
  "Nữ Oa":[["tank",9],["shield",11],["aoe",0],["heal",16]]};
 const SYNF={carry:F_CARRY,tank:F_TANK,heal:F_HEAL,rage:F_RAGE,amp:F_AMP,ctrl:F_CTRL,bleed:F_BLEED,aoe:F_AOE,dep:F_DEP,shield:F_SHIELD,feed:F_FEED};
 const heroConf=n=>SYN[n]?"ok":"low";
@@ -2224,7 +2229,8 @@ const HUNT_LINK=p=>p==="Cổ Đế";
 function huntEval(n,phe){const own=ownedStars(),had=byName[n];if(!had)byName[n]={name:n,phe,tn:"",base:(EDB[n]||{}).desc||""};
  try{const out={};DATA.teams.forEach((t,i)=>{if(i>1)return;const base=bestTeams(i,own,"bal");if(!base)return;const key=mk(t.mode),bAll=[...base.front,...base.back],bt=bAll.map(x=>+(byName[x]||{})[key]).filter(v=>!isNaN(v));if(!had)byName[n][key]=bt.length?bt.reduce((a,v)=>a+v,0)/bt.length:2.5;/* chưa có điểm chế độ → coi ngang trung bình đội hiện tại, để so thuần vai trò + sao */
    const run=(ov,extra)=>{const r=bestTeams(i,ov,"bal");if(!r)return null;const all=[...r.front,...r.back];return {...extra,inT:all.includes(n),d:r.v-base.v,out:bAll.filter(x=>!all.includes(x)),carry:r.carry}};
-   let rows;if(HUNT_LINK(phe)){rows=Object.keys(own).filter(L=>L!==n&&own[L]>=9).map(L=>{const ov=Object.assign({},own);delete ov[L];ov[n]=own[L];return run(ov,{link:L,m:own[L]})}).filter(Boolean).sort((x,y)=>(y.inT-x.inT)||y.d-x.d)}
+   let rows;if(HUNT_LINK(phe)){const linked=new Set(cdPairs().filter(([c])=>c!==n).map(([,l])=>l));
+     rows=Object.keys(own).filter(L=>L!==n&&own[L]>=9&&!linked.has(L)&&(byName[L]||EDB[L])?.phe!=="Cổ Đế").map(L=>{const ov=Object.assign({},own);delete ov[L];ov[n]=own[L];return run(ov,{link:L,m:own[L]})}).filter(Boolean).sort((x,y)=>(y.inT-x.inT)||y.d-x.d)}
    else rows=HUNT_MS.map(m=>run(Object.assign({},own,{[n]:Math.max(m,own[n]||0)}),{m})).filter(Boolean);
    out[i]={mode:t.mode,carry:base.carry,rows,link:HUNT_LINK(phe)}});return out}
  finally{if(!had)delete byName[n]}}

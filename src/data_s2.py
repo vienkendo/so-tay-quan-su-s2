@@ -249,3 +249,33 @@ H={h["name"]:h for h in heroes}
 H["Ban Chiêu"].update(keep="Nguyên liệu (Hán)")
 UP=[u for u in UP if u["name"]!="Ban Chiêu"]
 PR=[p for p in PR if p["hero"]!="Ban Chiêu"]
+
+# Hồ sơ Đồ Giám. Sao, Ngự Tiến và chỉ số trong ảnh là thông tin xem trước.
+heroes.append(dict(name="Hi Hòa", phe="Cổ Đế", nhom="Công", sao=0,
+  role="ST Nhóm Bùng Phát · sát thương toàn địch, cắt Nộ và đánh mạnh vào mục tiêu có Khiên",
+  base="ĐT Ngự Dương Xích Viêm: gây 57% ST cho hàng trước địch; TC Diệu Nhật Phần Thiên: gây 70% ST toàn địch, trừ 1 Nộ mỗi mục tiêu (mỗi nhân vật mỗi hiệp trừ tối đa 2 Nộ). Mỗi khi Hi Hòa mất 1 Nộ: +2% Buff ST Chung Cuộc và +2% Giảm ST Chung Cuộc (tối đa 140% mỗi loại), +1% ST Kỹ Năng (tối đa 70%). Duy trì hết trận, không thể xóa.",
+  s9="Đánh mục tiêu có Khiên, Quang Tường hoặc Vĩnh Xương: ST tăng thêm 30%.",
+  s11="Mỗi khi tiêu hao 1 Nộ: +2% Buff Công, tối đa 60%, duy trì hết trận, không thể xóa.",
+  s13="Mỗi lần ra đòn có 20% xác suất bỏ qua Bất Khuất hoặc Vô Địch của địch.",
+  nt="NT1: trước khi tử trận, thi triển kỹ năng 1 lần (tối đa 1 lần/trận).",
+  tn="", bond_note="Đồ Giám hiện Hi Hòa trong ô Tình Nghĩa, ghi sau khi ra trận Công +15%. Điều kiện kích hoạt cần kiểm tra trong trận.",
+  pvp=4, boss=None, pve=None, keep="Phương án", gear="", books="", ban=0,
+  stat="Mốc xem trước trong Đồ Giám: Cấp 600/600 · HP 2.717 · Công 362 · Thủ 67 · Chiến 4.726 · ST Bạo 130%. Các thuộc tính đặc biệt còn lại trong bảng đều 0%. Nguồn: 7 ảnh Đồ Giám do người chơi cung cấp.",
+  potential_extra=[(0, "Bậc 1", "Công +350"), (0, "Bậc 2", "Xác suất Bạo +10%"),
+    (0, "Bậc 3", "Công +800"), (0, "Bậc 4", "Công +10%"), (0, "Bậc 5", "Xác suất Trúng +10%"),
+    (6, "6★", "Nộ cơ bản +2"), (7, "7★", "Tăng ST +8%"), (8, "8★", "Công +10%"),
+    (10, "10★", "Công +6%"), (12, "12★", "Công +4%"), (14, "14★", "Công +6%"), (15, "15★", "ST Kỹ Năng +10%")],
+  awakening={
+    2: "Khi đồng đội tử trận, Hi Hòa xóa toàn bộ Nộ của mục tiêu (mỗi đồng đội mỗi trận tối đa 4 điểm). Hi Hòa hạ gục địch: thi triển kỹ năng 1 lần miễn Nộ. Đồng đội ra tay: Hi Hòa có 30% xác suất thi triển kỹ năng 1 lần miễn Nộ, tối đa 2 lần/hiệp.",
+    4: "Mỗi đồng đội phe thường/Cổ Đế còn sống cho Hi Hòa +5%/+10% Tăng ST. Thiên phú 9★ tăng lên 50% ST. Thiên phú 16★ tăng lên 5 lần mỗi trận.",
+    6: "Sau khi Hi Hòa ra tay, mục tiêu nhận [Nhật Phược] 2 hiệp, không thể xóa. Đơn vị mang hiệu ứng giảm 20% Thủ. Trong cùng hiệp, mỗi lần đơn vị đó truy kích, bản thân giảm 10% Buff ST và Công, cộng dồn tối đa 50%, khôi phục khi bắt đầu hiệp tiếp theo.",
+    8: "Khi đồng đội Thức Tỉnh 2 ra tay, số lần truy kích kỹ năng của Hi Hòa tăng lên 3. Khi Hi Hòa tử trận, xóa toàn bộ Nộ của đồng đội đang có Nộ cao nhất để Hi Hòa hồi sinh đầy HP và nhận Khiên Vô Địch không thể xóa trong 1 hiệp (tối đa 1 lần/trận).",
+    10: "Bất kỳ đơn vị nào tử trận: Hi Hòa tăng 10% Công và 10% ST, tối đa 100% mỗi loại, duy trì hết trận. Nếu là đồng minh, Hi Hòa lập tức tung kỹ năng 1 lần (mỗi đồng minh tối đa 1 lần/trận). Nếu do Hi Hòa hạ gục, tăng thêm 5% Công và 5% Buff ST, tối đa 50%."
+  },
+  pvp_guide=[
+    "Giữ Lữ Bố chủ lực · thử Hi Hòa thay Lý Long Cơ khi gặp đội nhiều Khiên hoặc cần chặn nhịp Nộ. Hàng trước: Nữ Oa / Vương Chiêu Quân / Hi Hòa. Hàng sau: Lữ Bố / Phục Hy / Điêu Thuyền. Nữ Oa che làn 1–4. Đổi lại, đội mất [Trường Hận] và Hi Hòa phải đứng hàng trước. Kiểm tra Lữ Bố vẫn có Công cao nhất để nhận buff.",
+    "Hi Hòa chủ lực · thử thay Lữ Bố ở ô 4: Lý Long Cơ / Nữ Oa / Vương Chiêu Quân ở trước, Hi Hòa / Phục Hy / Điêu Thuyền ở sau. Để Hi Hòa có Công cao nhất. Nữ Oa và Phục Hy giữ trụ, hồi máu, đồng thời là hai đồng đội Cổ Đế hưởng lợi cho mốc Ngự Tiến 4 khi còn sống. Đội mất Tình Nghĩa Lữ Bố – Điêu Thuyền.",
+    "Mốc thử PvP: 9★ khi gặp Khiên, Ngự Tiến 2 để mở kỹ năng miễn Nộ, Ngự Tiến 4 để tăng sát thương theo đồng đội sống, Ngự Tiến 6 khi gặp đội truy kích. 13★ bỏ qua Bất Khuất/Vô Địch theo xác suất. Ngự Tiến 8 hồi sinh nhưng rút hết Nộ của đồng đội đang có nhiều Nộ nhất, có thể làm chậm Lữ Bố hoặc Phục Hy.",
+    "Liên kết thử: Quỷ Cốc Tử NT1 theo ảnh kho 27/11, nếu đang dự bị ở PvP và chưa có liên kết khác. Phục Hy đã liên kết Tư Mã Ý, Nữ Oa đã liên kết Quan Vũ. Tướng liên kết với Hi Hòa sẽ không thể cùng ra trận.",
+    "Các đội và điểm PvP là đánh giá từ kỹ năng, chưa có trận Hi Hòa để đối chiếu. Cần xem replay để xác nhận thứ tự kích hoạt Ngự Tiến 2/8, cách tính giới hạn cắt Nộ và các nguồn Nộ kích hoạt tích lũy của Hi Hòa."
+  ]))

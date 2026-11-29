@@ -1,5 +1,6 @@
 # tags: carry sub heal tank shield ctrl rage+ rage- dispel back aoe exec dot cleanse amp immune revive
 DB=[
+("Hi Hòa","Cổ Đế",["carry","aoe","rage-"],"SSR+ · Diệu Nhật Phần Thiên gây 70% ST toàn địch và trừ 1 Nộ mỗi mục tiêu (tối đa 2 Nộ mỗi nhân vật mỗi hiệp). 9★ tăng ST lên địch có Khiên. 13★ có 20% bỏ qua Bất Khuất hoặc Vô Địch. Ngự Tiến 2 có thể tung kỹ năng không tốn Nộ sau lượt đồng đội hoặc khi hạ gục. Ngự Tiến 6: [Nhật Phược] giảm Thủ, giảm Công và Buff ST khi mục tiêu truy kích. Ngự Tiến 8: có thể hồi sinh bằng Nộ của đồng đội. Xem hồ sơ tướng để xem các mốc và đội PvP."),
 ("Lữ Bố","3Q",["carry","rageDep"],"Carry đánh thường, mạnh theo Nộ"),
 ("Lý Long Cơ","Đường",["sub","amp"],"Gắn [Trường Hận] tăng ST mục tiêu phải chịu"),
 ("Điêu Thuyền","3Q",["heal","cleanse"],"Hồi máu lớn; 9★ liên kết +40% Công cho carry; 11★ gánh khống chế; 13★ tướng liên kết hồi 20% HP sau mỗi kỹ năng/xóa hiệu ứng; NT1 tướng liên kết +5% Công mỗi lần ra tay (tối đa 60%)"),
