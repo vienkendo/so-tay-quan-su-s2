@@ -135,7 +135,7 @@ function heroView(n){const h=byName[n]||{name:n},st=heroStarNow(n),hs=((typeof X
  const art=HFULL[n]||HART[n]||(typeof ICONS!=="undefined"&&ICONS[n])||"";
  const tn=h.tn||"",pn=tn.split(" – ")[0].split(" (")[0].trim(),tb=(tn.split("–")[1]||"").trim(),ph=byName[pn];
  const bond=pn?`<div class="hv-tn"><div class="t">Tình Nghĩa</div><div class="p">${token(h)}${ph?token(ph):`<span class="token">${esc(short(pn))}</span>`}</div><div class="b">${esc(pn)}${tb?" · đồng thời ra trận, "+esc(tb):""}</div></div>`:"";
- const flames=st>15?(UIICON["nt-flame"]?`<div>${ui("nt-flame","","fl").repeat(Math.min(5,st-15))}</div>`:`<div style="font-size:18px;filter:hue-rotate(195deg) saturate(1.6)">${"🔥".repeat(Math.min(5,st-15))}</div>`):starRow(st);
+ const flames=starRow(st);
  const v=x=>x?(x>=100000?(Math.round(x/1000)/10).toString().replace(/\.0$/,"")+"vạn":String(x)):"—";/* như game: ≥10 vạn ghi "194vạn", "29.8vạn"; nhỏ hơn ghi số thường */
  const heading=`<div class="hv-heading">
   <div class="hv-top">${ui(PHEKEY[h.phe],`<span class="hv-dia" style="background:${PHE_COLOR[h.phe]||"#555"}"><span>${esc(PHE_SHORT[h.phe]||h.phe||"")}</span></span>`,"dia")}${ui(NHOMKEY[h.nhom],`<span class="hv-dia" style="background:#a8321e"><span>${esc((h.nhom||"").slice(0,1))}</span></span>`,"dia")}
@@ -412,7 +412,15 @@ const PHEKEY={"3Q":"phe-3q","Hán":"phe-han","Tần":"phe-tan","Đường":"phe-
 const HCARD=new Set(["Nữ Oa","Phục Hy","Ban Chiêu","Hoắc Khứ Bệnh","Điêu Thuyền","Lữ Bố","Lý Long Cơ","Lý Thế Dân","Mạc Tà","Quan Vũ","Quỷ Cốc Tử","Tư Mã Ý","Võ Tắc Thiên","Vương Chiêu Quân"]);
 function heroImg(n){return (HCARD.has(n)&&HFULL[n]?HFULL[n].replace("/full/","/cards/").replace(/\.jpg$/i,".webp"):HFULL[n])||HART[n]||(typeof ICONS!=="undefined"&&ICONS[n])||""}
 const PHE_SHORT={"3Q":"3Q","Hán":"Hán","Tần":"Tần","Đường":"Đường","Cổ Đế":"Cổ Đế"};
-function starRow(s){s=+s||0;if(s>15)return `<span class="gstars nt" aria-label="Nhập Thánh ${s-15}">${"🔥".repeat(Math.min(5,s-15))}</span>`;const tier=s<=5?"g":s<=10?"r":"c",k=s<=5?s:s<=10?s-5:Math.min(5,s-10);return `<span class="gstars ${tier}" aria-label="${s} sao">${"★".repeat(Math.max(k,0))}</span>`}
+function starRow(st){
+ const s=Math.max(0,Math.floor(+st||0));if(!s)return "";
+ if(s>15){
+  const flame=ui("nt-flame",'<span class="gstar-fallback" aria-hidden="true">🔥</span>',"gstar-flame");
+  return `<span class="gstars" role="img" aria-label="Nhập Thánh ${s-15}">${flame.repeat(Math.min(5,s-15))}</span>`;
+ }
+ const [tier,count]=s<=5?["gold",s]:s<=10?["red",s-5]:["rainbow",s-10];
+ return `<span class="gstars gstars-${tier}" role="img" aria-label="${s} sao">${'<span class="gstar" aria-hidden="true">★</span>'.repeat(count)}</span>`;
+}
 function heroCard(n,us){const u0=us[0],lk=((X.cdlink||{})[n]),lv=((X.hlv||{})[lk||n])||LV||"",img=heroImg(n),full=!!(HFULL[n]||HART[n]),r=u0.r||"SSR+";
  return `<div class="gcard r-${r.replace("+","p")} ${CORE.has(n)?"core":""}" tabindex="0" data-gc="${esc(n)}">
   <div class="gart ${full?"full":"small"}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="gph">${esc(short(n))}</span>`}</div>
