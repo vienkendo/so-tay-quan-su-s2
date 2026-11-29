@@ -423,12 +423,12 @@ function starRow(st){
 }
 function heroCard(n,us){const u0=us[0],lk=((X.cdlink||{})[n]),lv=((X.hlv||{})[lk||n])||LV||"",img=heroImg(n),full=!!(HFULL[n]||HART[n]),r=u0.r||"SSR+";
  const rank=starRow(cdStar(n,u0.star)),status=r!=="SSR+"?["m","Nguyên liệu"]:window.PLAN&&(PLAN.keep[n]?["k","Giữ"]:PLAN.res[n]?["r","Dự bị"]:PLAN.mat[n]?["m","Nguyên liệu"]:null);
- return `<div class="gcard r-${r.replace("+","p")} ${CORE.has(n)?"core":""}" data-gc="${esc(n)}">
+ return `<div class="gcard r-${r.replace("+","p")} ${CORE.has(n)?"core":""}" data-gc="${esc(n)}" data-faction="${esc(u0.phe)}">
   <button type="button" class="gart ${full?"full":"small"}" data-gdetail aria-label="Xem chi tiết ${esc(n)}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="gph">${esc(short(n))}</span>`}</button>
   <span class="grar">${rarityBadge(r)}</span><span class="gstats">${us.length>1?`<span class="gcnt">×${us.length}</span>`:""}${lv?`<span class="glv">${esc(lv)}</span>`:""}</span>
   ${rank?`<div class="gcard-stars">${rank}</div>`:""}
   <div class="gfoot">${status?`<span class="gbadge ${status[0]}">${status[1]}</span>`:""}<div class="gname">${esc(n)}</div>${lk?`<div class="glink">🔗 ${esc(lk)}</div>`:""}</div>
-  <span class="gphe p-${esc(u0.phe)}">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span><button type="button" class="gmanage" data-gmanage title="Quản lý bản tướng" aria-label="Quản lý bản ${esc(n)}">⋯</button></div>`}
+  <span class="gbase" aria-hidden="true"></span><span class="gphe" role="img" aria-label="Phe ${esc(u0.phe)}">${ui(PHEKEY[u0.phe],`<span class="gphe-text">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span>`,"gphe-icon")}</span><button type="button" class="gmanage" data-gmanage title="Quản lý bản tướng" aria-label="Quản lý bản ${esc(n)}">⋯</button></div>`}
 function _kr0(){
  document.getElementById("orb").value=ORB;document.getElementById("kLv").value=LV||"";const vm=document.getElementById("vsMy");if(vm)vm.value=LV||"";
  const groups={};K.forEach(u=>{(groups[u.name]=groups[u.name]||[]).push(u)});
