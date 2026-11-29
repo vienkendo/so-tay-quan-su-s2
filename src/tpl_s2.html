@@ -508,22 +508,27 @@ h3 { cursor: pointer; }
 .gcard::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,244,205,.85);border-radius:3px;pointer-events:none;z-index:3}
 .gcard.r-SSR{--fr:#e7a24a;--fr2:#7a3d0c}.gcard.r-SR{--fr:#b48ae6;--fr2:#4b2a7a;background:linear-gradient(180deg,#e2d3f6,#8d66c8)}.gcard.r-R{--fr:#7fb3e6;--fr2:#204f80;background:linear-gradient(180deg,#d6e8fa,#4c86c4)}
 .gcard.core{box-shadow:0 0 0 1px var(--fr2),0 0 0 3px var(--accent),0 3px 8px rgba(0,0,0,.25)}
-.gart{position:absolute;inset:0;z-index:1}.gart.full img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.gart.small{display:flex;justify-content:center;align-items:flex-start;padding-top:26%}.gart.small img{width:84%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid rgba(255,244,205,.9);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.gart{position:absolute;inset:0;z-index:1;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}.gart.full img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}.gart.small{display:flex;justify-content:center;align-items:flex-start;padding-top:26%}.gart.small img{width:84%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid rgba(255,244,205,.9);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .gart::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(30,18,4,.55) 70%,rgba(30,18,4,.7))}
+.gart:focus-visible{outline:2px solid #fff5bb;outline-offset:-3px}
 .gph{display:grid;place-items:center;height:100%;font:700 20px var(--display);color:#fff8e7;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .grar{position:absolute;z-index:4;top:5px;left:5px;font:900 italic 16px/1 "Arial Black",Impact,sans-serif;color:#ff2a1f;letter-spacing:-.5px;-webkit-text-stroke:1px #ffe48a;paint-order:stroke fill;text-shadow:0 1px 2px rgba(0,0,0,.45)}
-.glv{position:absolute;z-index:4;top:5px;right:7px;font:800 15px/1 var(--body);color:#dff8ff;text-shadow:0 0 2px #000,0 0 3px #000,0 1px 2px #000}
-.gcnt{position:absolute;z-index:4;top:22px;right:6px;font:700 10px var(--body);color:#fff;background:rgba(0,0,0,.55);padding:0 5px;border-radius:8px}
-.gfoot{position:absolute;z-index:4;left:0;right:0;bottom:20px;display:flex;flex-direction:column;align-items:center;gap:1px}
+.gstats{position:absolute;z-index:4;top:5px;right:6px;display:flex;align-items:center;gap:3px}
+.glv{font:800 14px/1 var(--body);color:#dff8ff;text-shadow:0 0 2px #000,0 0 3px #000,0 1px 2px #000}
+.gcnt{font:700 10px var(--body);color:#fff;background:rgba(0,0,0,.6);padding:0 4px;border-radius:8px}
+.gcard-stars{position:absolute;z-index:4;top:26px;left:50%;transform:translateX(-50%);display:flex;padding:2px 4px;border-radius:999px;background:rgba(25,16,23,.72)}
+.gfoot{position:absolute;z-index:4;left:4px;right:4px;bottom:36px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .gname{font:700 13px/1.1 var(--display);color:#fff;text-align:center;padding:0 4px;text-shadow:0 0 2px #2a1a05,0 0 3px #2a1a05,0 1px 2px #000}
+.glink{max-width:100%;color:#eaddff;font:600 10px/1.2 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px #180f1a}
+.gmanage{position:absolute;z-index:6;right:4px;bottom:4px;min-width:28px;height:30px;padding:0 3px;border:1px solid #eed9a5;border-radius:5px;background:rgba(36,24,22,.82);color:#fff5d9;font:800 17px/1 var(--body);cursor:pointer}
+.gmanage:focus-visible{outline:2px solid #fff5bb;outline-offset:1px}
+.gcard :is(.grar,.gstats,.gcard-stars,.gfoot,.gphe){pointer-events:none}
 /* Màu sao theo mốc game, có viền tối để đọc được trên cả tranh sáng và tối. */
 .gstars{display:inline-flex;align-items:center;justify-content:center;gap:1px;font:700 16px/1 system-ui,sans-serif;vertical-align:middle}
 .gstars-gold{--star-light:#fff5bb;--star-mid:#ffd466;--star-dark:#e99516}
 .gstars-red{--star-light:#ffe1e3;--star-mid:#ff647c;--star-dark:#f32f51}
-.gstars-rainbow{--star-light:#f9edff;--star-mid:#a9b9ff;--star-dark:#9866f5}
-.gstars-rainbow .gstar:nth-child(2n){--star-light:#e1ffff;--star-mid:#69ecff;--star-dark:#318cfa}
-.gstars-rainbow .gstar:nth-child(3n){--star-light:#ffe5ff;--star-mid:#ff9ee7;--star-dark:#c86bfc}
 .gstar{color:var(--star-mid);background:linear-gradient(155deg,var(--star-light) 12%,var(--star-mid) 52%,var(--star-dark) 94%);background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #1c102a) drop-shadow(0 0 1px #29142d)}
+.gstars-rainbow .gstar{color:#c2b3ff;background-image:linear-gradient(180deg,#f5ccfc 10%,#eba9f5 39%,#a9bcff 55%,#96effc 77%,#dbffff 94%);filter:drop-shadow(0 1px 0 #161330) drop-shadow(0 -1px 0 #161330) drop-shadow(.5px 0 0 #161330) drop-shadow(-.5px 0 0 #161330)}
 .gstars .uii.gstar-flame{width:16px;height:16px;object-fit:contain;filter:drop-shadow(0 1px 1px #142451)}
 .gstar-fallback{font-size:14px;filter:hue-rotate(195deg) saturate(1.6) brightness(1.15)}
 .hv-name .gstars{font-size:20px;gap:2px}
@@ -540,7 +545,7 @@ h3 { cursor: pointer; }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pchip.f,:root:not([data-theme="light"]) .pchip.b{background:var(--surface-2)}}
 .pgrp{margin:10px 0}.pgrp h4{margin:0 0 2px;font:700 15px var(--display)}.pgrp.keep h4{color:var(--good)}.pgrp.res h4{color:var(--warn)}.pgrp.mat h4{color:var(--bad)}
 .plist{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:6px}.plist li{display:flex;gap:8px;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:8px;font-size:13px}.plist .token{width:30px;height:30px;flex:none}.plist li.k{border-left:3px solid var(--good)}.plist li.r{border-left:3px solid var(--warn)}.plist li.m{border-left:3px solid var(--bad)}
-.gbadge{position:absolute;z-index:4;top:24px;left:5px;font:700 9px var(--body);padding:1px 5px;border-radius:4px;color:#fff}.gbadge.k{background:#2f8a57}.gbadge.r{background:#b07d12}.gbadge.m{background:#8a2a22}
+.gbadge{font:700 9px var(--body);padding:1px 5px;border-radius:4px;color:#fff}.gbadge.k{background:#2f8a57}.gbadge.r{background:#b07d12}.gbadge.m{background:#8a2a22}
 .bkgrp td{background:rgba(255,255,255,.05);padding:6px 8px;font-size:13px}.q0txt{color:#b48cf0}.q1txt{color:#f0a35e}.q2txt{color:#f06b6b}.q3txt{color:#f5d36b}
 #cp[data-cpt="phan"] .cpt:not(.cpt-phan),#cp[data-cpt="kho"] .cpt:not(.cpt-kho),#cp[data-cpt="info"] .cpt:not(.cpt-info){display:none}
 </style>
@@ -1391,10 +1396,13 @@ function starRow(st){
  return `<span class="gstars gstars-${tier}" role="img" aria-label="${s} sao">${'<span class="gstar" aria-hidden="true">★</span>'.repeat(count)}</span>`;
 }
 function heroCard(n,us){const u0=us[0],lk=((X.cdlink||{})[n]),lv=((X.hlv||{})[lk||n])||LV||"",img=heroImg(n),full=!!(HFULL[n]||HART[n]),r=u0.r||"SSR+";
- return `<div class="gcard r-${r.replace("+","p")} ${CORE.has(n)?"core":""}" tabindex="0" data-gc="${esc(n)}">
-  <div class="gart ${full?"full":"small"}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="gph">${esc(short(n))}</span>`}</div>
-  <span class="grar">${rarityBadge(r)}</span>${r==="SSR+"&&window.PLAN?(PLAN.keep[n]?'<span class="gbadge k">Giữ</span>':PLAN.res[n]?'<span class="gbadge r">Dự bị</span>':PLAN.mat[n]?'<span class="gbadge m">Nguyên liệu</span>':""):r!=="SSR+"?'<span class="gbadge m">Nguyên liệu</span>':""}${lv?`<span class="glv">${lv}</span>`:""}${us.length>1?`<span class="gcnt">×${us.length}</span>`:""}
-  <div class="gfoot"><div class="gname">${esc(n)}</div>${starRow(cdStar(n,u0.star))}${lk?`<div class="meta" style="font-size:11px">🔗 ${esc(lk)}</div>`:""}</div><span class="gphe p-${esc(u0.phe)}">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span></div>`}
+ const rank=starRow(cdStar(n,u0.star)),status=r!=="SSR+"?["m","Nguyên liệu"]:window.PLAN&&(PLAN.keep[n]?["k","Giữ"]:PLAN.res[n]?["r","Dự bị"]:PLAN.mat[n]?["m","Nguyên liệu"]:null);
+ return `<div class="gcard r-${r.replace("+","p")} ${CORE.has(n)?"core":""}" data-gc="${esc(n)}">
+  <button type="button" class="gart ${full?"full":"small"}" data-gdetail aria-label="Xem chi tiết ${esc(n)}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="gph">${esc(short(n))}</span>`}</button>
+  <span class="grar">${rarityBadge(r)}</span><span class="gstats">${us.length>1?`<span class="gcnt">×${us.length}</span>`:""}${lv?`<span class="glv">${esc(lv)}</span>`:""}</span>
+  ${rank?`<div class="gcard-stars">${rank}</div>`:""}
+  <div class="gfoot">${status?`<span class="gbadge ${status[0]}">${status[1]}</span>`:""}<div class="gname">${esc(n)}</div>${lk?`<div class="glink">🔗 ${esc(lk)}</div>`:""}</div>
+  <span class="gphe p-${esc(u0.phe)}">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span><button type="button" class="gmanage" data-gmanage title="Quản lý bản tướng" aria-label="Quản lý bản ${esc(n)}">⋯</button></div>`}
 function _kr0(){
  document.getElementById("orb").value=ORB;document.getElementById("kLv").value=LV||"";const vm=document.getElementById("vsMy");if(vm)vm.value=LV||"";
  const groups={};K.forEach(u=>{(groups[u.name]=groups[u.name]||[]).push(u)});
@@ -1479,7 +1487,15 @@ function kDelMany(){const groups={};K.forEach(u=>{(groups[u.name]=groups[u.name]
  document.getElementById("dmQ").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#dlg-body .dmgrp").forEach(g=>g.hidden=!!q&&!g.dataset.dmn.toLowerCase().includes(q))})}
 document.getElementById("kDelMany").onclick=kDelMany;
 document.addEventListener("click",e=>{const v=e.target.closest("[data-kv]");if(v){try{localStorage.setItem("kview",v.dataset.kv)}catch(x){}krender();return}
- const c=e.target.closest("[data-gc]");if(!c)return;const n=c.dataset.gc,us=K.filter(u=>u.name===n).sort((a,b)=>b.star-a.star),u0=us[0];
+ const action=e.target.closest("[data-gdetail],[data-gmanage]");if(!action)return;
+ const n=action.closest("[data-gc]").dataset.gc;
+ if(action.hasAttribute("data-gdetail")){
+  if(byName[n]){openHero(n);return}
+  const u=K.find(x=>x.name===n),info=EDB[n];
+  modal(n,`<p class="meta">${esc(u.phe)} · ${esc(u.r||"SSR+")}</p><p>${esc(info?.desc||"Chưa có dữ liệu kỹ năng.")}</p>`,()=>{},"Đóng");
+  return;
+ }
+ const us=K.filter(u=>u.name===n).sort((a,b)=>b.star-a.star),u0=us[0];
  modal(n,`<div class="meta">${esc(u0.phe)} · ${esc(u0.r||"SSR+")} · ${us.length} bản${CORE.has(n)?" · Đội chính":""}</div>
   <div class="units" style="margin-top:10px">${us.map(u=>`<span class="unit"><input type="checkbox" class="dsel" value="${u.id}" aria-label="Chọn bản ${stars(u.star)}"><button class="setst" data-set="${u.id}">${stars(u.star)} ✎</button>${u.star>15&&(!u.r||u.r==="SSR+")?`<button class="up" data-tkhero="${u.id}">Tuyệt kỹ</button>`:`<button class="up" data-up="${u.id}">▲ Nâng</button>`}<button data-del="${u.id}">✕</button></span>`).join("")}</div>
   <div class="acts" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost" data-qadd="${esc(n)}">+1 bản</button>${us.length>1?`<button class="btn ghost" id="hdSelDup">Chọn bản trùng</button><button class="btn" id="hdDel" disabled>Xóa đã chọn</button>`:""}${byName[n]?`<button class="btn ghost" data-hinfo="${esc(n)}">Xem kỹ năng</button>`:""}</div>`,()=>{},"Đóng");
@@ -1490,7 +1506,6 @@ document.addEventListener("click",e=>{const v=e.target.closest("[data-kv]");if(v
   boxes.forEach(b=>b.addEventListener("change",upd));
   document.getElementById("hdSelDup").onclick=()=>{boxes.forEach((b,i)=>b.checked=i>0);upd()};
   hd.onclick=()=>{const ids=boxes.filter(b=>b.checked).map(b=>+b.value);if(!ids.length)return;kDelIds(ids);dlg.close()}}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("[data-gc]"))e.target.click()});
 /* ===== 8 TÍNH NĂNG BỔ SUNG ===== */
 var X=X||{battles:[],orbDay:0,books:[],alloc:{}};
 const PRIO=new Set([...DATA.teams[0].front,...DATA.teams[0].back]);

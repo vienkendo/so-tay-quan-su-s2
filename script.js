@@ -422,10 +422,13 @@ function starRow(st){
  return `<span class="gstars gstars-${tier}" role="img" aria-label="${s} sao">${'<span class="gstar" aria-hidden="true">★</span>'.repeat(count)}</span>`;
 }
 function heroCard(n,us){const u0=us[0],lk=((X.cdlink||{})[n]),lv=((X.hlv||{})[lk||n])||LV||"",img=heroImg(n),full=!!(HFULL[n]||HART[n]),r=u0.r||"SSR+";
- return `<div class="gcard r-${r.replace("+","p")} ${CORE.has(n)?"core":""}" tabindex="0" data-gc="${esc(n)}">
-  <div class="gart ${full?"full":"small"}">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="gph">${esc(short(n))}</span>`}</div>
-  <span class="grar">${rarityBadge(r)}</span>${r==="SSR+"&&window.PLAN?(PLAN.keep[n]?'<span class="gbadge k">Giữ</span>':PLAN.res[n]?'<span class="gbadge r">Dự bị</span>':PLAN.mat[n]?'<span class="gbadge m">Nguyên liệu</span>':""):r!=="SSR+"?'<span class="gbadge m">Nguyên liệu</span>':""}${lv?`<span class="glv">${lv}</span>`:""}${us.length>1?`<span class="gcnt">×${us.length}</span>`:""}
-  <div class="gfoot"><div class="gname">${esc(n)}</div>${starRow(cdStar(n,u0.star))}${lk?`<div class="meta" style="font-size:11px">🔗 ${esc(lk)}</div>`:""}</div><span class="gphe p-${esc(u0.phe)}">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span></div>`}
+ const rank=starRow(cdStar(n,u0.star)),status=r!=="SSR+"?["m","Nguyên liệu"]:window.PLAN&&(PLAN.keep[n]?["k","Giữ"]:PLAN.res[n]?["r","Dự bị"]:PLAN.mat[n]?["m","Nguyên liệu"]:null);
+ return `<div class="gcard r-${r.replace("+","p")} ${CORE.has(n)?"core":""}" data-gc="${esc(n)}">
+  <button type="button" class="gart ${full?"full":"small"}" data-gdetail aria-label="Xem chi tiết ${esc(n)}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<span class="gph">${esc(short(n))}</span>`}</button>
+  <span class="grar">${rarityBadge(r)}</span><span class="gstats">${us.length>1?`<span class="gcnt">×${us.length}</span>`:""}${lv?`<span class="glv">${esc(lv)}</span>`:""}</span>
+  ${rank?`<div class="gcard-stars">${rank}</div>`:""}
+  <div class="gfoot">${status?`<span class="gbadge ${status[0]}">${status[1]}</span>`:""}<div class="gname">${esc(n)}</div>${lk?`<div class="glink">🔗 ${esc(lk)}</div>`:""}</div>
+  <span class="gphe p-${esc(u0.phe)}">${esc(PHE_SHORT[u0.phe]||u0.phe)}</span><button type="button" class="gmanage" data-gmanage title="Quản lý bản tướng" aria-label="Quản lý bản ${esc(n)}">⋯</button></div>`}
 function _kr0(){
  document.getElementById("orb").value=ORB;document.getElementById("kLv").value=LV||"";const vm=document.getElementById("vsMy");if(vm)vm.value=LV||"";
  const groups={};K.forEach(u=>{(groups[u.name]=groups[u.name]||[]).push(u)});
@@ -510,7 +513,15 @@ function kDelMany(){const groups={};K.forEach(u=>{(groups[u.name]=groups[u.name]
  document.getElementById("dmQ").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll("#dlg-body .dmgrp").forEach(g=>g.hidden=!!q&&!g.dataset.dmn.toLowerCase().includes(q))})}
 document.getElementById("kDelMany").onclick=kDelMany;
 document.addEventListener("click",e=>{const v=e.target.closest("[data-kv]");if(v){try{localStorage.setItem("kview",v.dataset.kv)}catch(x){}krender();return}
- const c=e.target.closest("[data-gc]");if(!c)return;const n=c.dataset.gc,us=K.filter(u=>u.name===n).sort((a,b)=>b.star-a.star),u0=us[0];
+ const action=e.target.closest("[data-gdetail],[data-gmanage]");if(!action)return;
+ const n=action.closest("[data-gc]").dataset.gc;
+ if(action.hasAttribute("data-gdetail")){
+  if(byName[n]){openHero(n);return}
+  const u=K.find(x=>x.name===n),info=EDB[n];
+  modal(n,`<p class="meta">${esc(u.phe)} · ${esc(u.r||"SSR+")}</p><p>${esc(info?.desc||"Chưa có dữ liệu kỹ năng.")}</p>`,()=>{},"Đóng");
+  return;
+ }
+ const us=K.filter(u=>u.name===n).sort((a,b)=>b.star-a.star),u0=us[0];
  modal(n,`<div class="meta">${esc(u0.phe)} · ${esc(u0.r||"SSR+")} · ${us.length} bản${CORE.has(n)?" · Đội chính":""}</div>
   <div class="units" style="margin-top:10px">${us.map(u=>`<span class="unit"><input type="checkbox" class="dsel" value="${u.id}" aria-label="Chọn bản ${stars(u.star)}"><button class="setst" data-set="${u.id}">${stars(u.star)} ✎</button>${u.star>15&&(!u.r||u.r==="SSR+")?`<button class="up" data-tkhero="${u.id}">Tuyệt kỹ</button>`:`<button class="up" data-up="${u.id}">▲ Nâng</button>`}<button data-del="${u.id}">✕</button></span>`).join("")}</div>
   <div class="acts" style="justify-content:flex-start;margin-top:10px"><button class="btn ghost" data-qadd="${esc(n)}">+1 bản</button>${us.length>1?`<button class="btn ghost" id="hdSelDup">Chọn bản trùng</button><button class="btn" id="hdDel" disabled>Xóa đã chọn</button>`:""}${byName[n]?`<button class="btn ghost" data-hinfo="${esc(n)}">Xem kỹ năng</button>`:""}</div>`,()=>{},"Đóng");
@@ -521,7 +532,6 @@ document.addEventListener("click",e=>{const v=e.target.closest("[data-kv]");if(v
   boxes.forEach(b=>b.addEventListener("change",upd));
   document.getElementById("hdSelDup").onclick=()=>{boxes.forEach((b,i)=>b.checked=i>0);upd()};
   hd.onclick=()=>{const ids=boxes.filter(b=>b.checked).map(b=>+b.value);if(!ids.length)return;kDelIds(ids);dlg.close()}}});
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches&&e.target.matches("[data-gc]"))e.target.click()});
 /* ===== 8 TÍNH NĂNG BỔ SUNG ===== */
 var X=X||{battles:[],orbDay:0,books:[],alloc:{}};
 const PRIO=new Set([...DATA.teams[0].front,...DATA.teams[0].back]);
